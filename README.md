@@ -21,6 +21,7 @@ Materyaller her hafta eklenir. Her haftanın ilk yayımlandığı hâl `haftaNN`
 | 7 | React III: API Tüketimi ve Yönlendirme | [PDF](ders-notu/Hafta07_React_III.pdf) | [Slayt](slides/Hafta07_React_III.pdf) | [Lab](labs/Lab07_React_III.pdf) | [Özet](cheatsheets/Hafta07_React_III.pdf) | [Quiz](quizzes/Hafta07_Ogrenci.pdf) | [Kod](kod_ornekleri/hafta07) |
 | 8 | Veritabanı: SQLAlchemy ve Kalıcılık | [PDF](ders-notu/Hafta08_Veritabani.pdf) | [Slayt](slides/Hafta08_Veritabani.pdf) | [Lab](labs/Lab08_Veritabani.pdf) | [Özet](cheatsheets/Hafta08_Veritabani.pdf) | [Quiz](quizzes/Hafta08_Ogrenci.pdf) | [Kod](kod_ornekleri/hafta08) |
 | 10 | Kimlik Doğrulama ve Yetkilendirme | [PDF](ders-notu/Hafta10_Kimlik_Dogrulama_ve_Yetkilendirme.pdf) | [Slayt](slides/Hafta10_Kimlik_Dogrulama_ve_Yetkilendirme.pdf) | [Lab](labs/Lab10_Kimlik_Dogrulama_ve_Yetkilendirme.pdf) | [Özet](cheatsheets/Hafta10_Kimlik_Dogrulama_ve_Yetkilendirme.pdf) | [Quiz](quizzes/Hafta10_Ogrenci.pdf) | [Kod](kod_ornekleri/hafta10) |
+| 11 | Web Güvenliği I: Uygulama Katmanı Saldırıları | [PDF](ders-notu/Hafta11_Web_Guvenligi_I.pdf) | [Slayt](slides/Hafta11_Web_Guvenligi_I.pdf) | [Lab](labs/Lab11_Web_Guvenligi_I.pdf) | [Özet](cheatsheets/Hafta11_Web_Guvenligi_I.pdf) | [Quiz](quizzes/Hafta11_Ogrenci.pdf) | [Kod](kod_ornekleri/hafta11) |
 
 ## Klasörler
 
