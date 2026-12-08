@@ -40,6 +40,7 @@ satırı — dosya adlarının kendisinde bile görünür).
 | `tests/test_transaction.py` | **YENİ**: aynı koltuğa ARDIŞIK iki `POST /biletler` → ikincisi `409`; OPSİYONEL bir `threading` testi ile GERÇEKTEN eşzamanlı iki istek → yalnızca biri `201`, diğeri `409` | `test_ardisik_rezervasyon_409`, `test_esz_zamanli_rezervasyon_threading` |
 | `sorgular.sql` | **YENİ**: ORM'in `echo=True` ile üreteceği SQL'in elle yazılmış karşılıkları (listeleme, join, sayfalama, transaction, kısmi UNIQUE indeks) | `sql_etkinlik_listele`, `sql_koltuk_join`, `sql_sayfalama`, `sql_transaction_rezervasyon`, `sql_aktif_koltuk_unique_indeks` |
 | `istekler.sh` | GÜNCELLENDİ: Hf.7'den AYNEN taşınan `curl` turuna sayfalama örneği EKLENDİ | mevcut etiketler (aynen) + `etkinlik_sayfalama_curl` |
+| `istekler.ps1` | `istekler.sh`'in PowerShell (Windows) sürümü; aynı istekler aynı sırada — Windows'ta `powershell -ExecutionPolicy Bypass -File .\istekler.ps1` | `istekler.sh` ile aynı etiketler |
 
 Tüm etiket adları `brifler/hafta08-brif.md`'deki tabloyla BİREBİR aynıdır;
 hiçbir etiket iç içe değildir.

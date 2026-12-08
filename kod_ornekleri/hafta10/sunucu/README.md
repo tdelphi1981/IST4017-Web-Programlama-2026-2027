@@ -41,6 +41,7 @@ güncellendi, etiket adı DEĞİŞMEDİ).
 | `tests/test_etkinlikler.py` | Okuma testleri AYNEN; yazma testlerinin kurulum adımları admin token ALDI | mevcut etiketler (aynen) |
 | `tests/test_transaction.py` | GÜNCELLENDİ: rezervasyon istekleri token ile | mevcut etiketler (aynen) |
 | `istekler.sh` | GÜNCELLENDİ: kayıt/giriş/korumalı istek örnekleri eklendi | mevcut etiketler (aynen) + `auth_kayit_curl`, `auth_token_curl`, `korumali_istek_curl` |
+| `istekler.ps1` | `istekler.sh`'in PowerShell (Windows) sürümü; aynı istekler aynı sırada — Windows'ta `powershell -ExecutionPolicy Bypass -File .\istekler.ps1` | `istekler.sh` ile aynı etiketler |
 
 Tüm etiket adları `brifler/hafta10-brif.md`'deki tabloyla BİREBİR aynıdır;
 hiçbir etiket iç içe değildir.

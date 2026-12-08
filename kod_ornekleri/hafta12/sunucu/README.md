@@ -32,6 +32,7 @@ test_yetki.py`, `tests/test_transaction.py`, `tests/test_biletler.py`,
 | `app/rotalar/auth.py` | GÜNCELLENDİ: `POST /auth/token` artık `Depends(hiz_sinirlayici)` alır; başarısız girişte `logger.warning(..., extra={"event": "guvenlik_olayi", "tur": "basarisiz_giris"})` çağrısı eklendi | `auth_router` (aynen), `token_al` (güncellendi — Hf.11'deki `auth_token` etiketinin YERİNİ alır) |
 | `app/main.py` | GÜNCELLENDİ: `cors_ayari` artık `ayarlar.cors_origins`'ten okur; middleware'ler belirli bir sırayla eklenir (aşağıda) | `uygulama_olustur`/`tablo_olustur`/`router_baglama` (aynen), `cors_ayari` (güncellendi), `guvenlik_basliklari_baglama`/`govde_siniri_baglama`/`gunluk_middleware_baglama` (yeni), `hata_isleyici_baglama` (güncellendi) |
 | `sertifika-uret.sh` | **YENİ**: TEK bir `openssl req -x509 ...` komutu, YALNIZCA yerel geliştirme için | `sertifika_uretimi` |
+| `sertifika-uret.ps1` | `sertifika-uret.sh`'in PowerShell (Windows) sürümü; aynı `openssl req -x509 ...` komutu (`openssl.exe` Git for Windows ile gelir) | `sertifika_uretimi` |
 | `.env.example` | GÜNCELLENDİ: `CORS_ORIGINS`, `SSL_KEYFILE`, `SSL_CERTFILE`, `GOVDE_BOYUTU_LIMITI_BAYT`, `HIZ_SINIRI_MAX_DENEME`, `HIZ_SINIRI_PENCERE_SANIYE` satırları eklendi | `env_ornek` (güncellendi) |
 | `tests/test_basliklar.py` | **YENİ**: altı güvenlik başlığının bir `GET /etkinlikler` cevabında VAR olduğunu doğrular | `test_guvenlik_basliklari_var` |
 | `tests/test_hiz_siniri.py` | **YENİ**: 6. yanlış girişin `429`/`Retry-After` döndüğünü, limit ALTINDA kalan denemelerin NORMAL `401` döndüğünü doğrular | `test_hiz_siniri_asimi_429`, `test_hiz_siniri_limit_alti` |
@@ -90,6 +91,10 @@ yalnızca bir ŞABLONdur.
 cd kod_ornekleri/hafta12/sunucu
 bash sertifika-uret.sh    # anahtar.pem + sertifika.pem üretir
 ```
+
+Windows'ta (PowerShell): `powershell -ExecutionPolicy Bypass -File .\sertifika-uret.ps1`
+(`openssl.exe` Git for Windows ile gelir; betik onu PATH'te ya da Git
+klasöründe bulur).
 
 Bu betik TEK bir `openssl req -x509 -newkey rsa:2048 -nodes ...` komutunu
 sarar; ürettiği `anahtar.pem`/`sertifika.pem` YALNIZCA yerel geliştirme

@@ -25,6 +25,7 @@ dahil) tüm veri KAYBOLUR — kalıcılık Hf.8'in konusudur.
 | `tests/test_etkinlikler.py` | Etkinlik rota testleri | `test_etkinlik_olustur_listele`, `test_etkinlik_mekan_filtre`, `test_etkinlik_bulunamadi_404`, `test_etkinlik_guncelle_sil`, `test_etkinlik_dogrulama_422` |
 | `tests/test_biletler.py` | Bilet rota testleri | `test_bilet_basarili_rezervasyon`, `test_bilet_coklu_rezervasyon_409`, `test_bilet_olmayan_koltuk_404`, `test_bilet_iptal` |
 | `istekler.sh` | Hf.1 biçiminde `curl` turu | `sunucu_calistirma_notu`, `etkinlik_olustur_curl`, `etkinlik_listele_curl`, `koltuk_olustur_curl`, `bilet_olustur_curl`, `bilet_carpisma_409_curl`, `etkinlik_sil_curl` |
+| `istekler.ps1` | `istekler.sh`'in PowerShell (Windows) sürümü; aynı istekler aynı sırada — Windows'ta `powershell -ExecutionPolicy Bypass -File .\istekler.ps1` | `istekler.sh` ile aynı etiketler |
 
 Tüm etiket adları `brifler/hafta06-brif.md`'deki "Dosyalar ve etiketler"
 tablosuyla BİREBİR aynıdır; hiçbir etiket iç içe değildir (44 kod
@@ -52,8 +53,9 @@ uvicorn app.main:app --reload
 ```
 
 Sunucu `http://127.0.0.1:8000` adresinde dinlemeye başlar. Ayrı bir
-terminalde `bash istekler.sh` çalıştırılarak Hf.1 biçiminde bir `curl`
-turu yapılabilir. Tarayıcıda `http://127.0.0.1:8000/docs` (Swagger UI)
+terminalde `bash istekler.sh` (Windows/PowerShell:
+`powershell -ExecutionPolicy Bypass -File .\istekler.ps1`) çalıştırılarak
+Hf.1 biçiminde bir `curl` turu yapılabilir. Tarayıcıda `http://127.0.0.1:8000/docs` (Swagger UI)
 ve `http://127.0.0.1:8000/openapi.json` ile TÜM rotalar/şemalar
 incelenebilir.
 

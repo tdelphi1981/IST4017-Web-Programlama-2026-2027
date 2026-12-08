@@ -41,6 +41,7 @@ test_yetki.py`, `tests/test_transaction.py`, `tests/test_biletler.py`,
 | `saldiri-lab/xss-payload.sh` | **YENİ**: yönetici bir XSS payload'lu etkinlik oluşturur, ham JSON cevabında payload'ın AYNEN durduğunu gösterir | `xss_giris_yonetici`, `xss_payload_etkinlik_olustur`, `xss_ham_cevap_goster` |
 | `saldiri-lab/cors-bypass.sh` | **YENİ**: izinsiz bir `Origin` başlığıyla istek atar — `200` ve tam veri döner (CORS bir sunucu savunması DEĞİLDİR) | `cors_izinsiz_origin_istegi`, `cors_cevap_analizi` |
 | `saldiri-lab/sqli.sh` | **YENİ**: `mekan` payload'ı, beyaz liste dışı `sirala`, aşırı `boyut` denemeleri | `sqli_mekan_payload_denemesi`, `sqli_siralama_beyaz_liste_denemesi`, `sqli_boyut_siniri_denemesi` |
+| `saldiri-lab/*.ps1` | Dört betiğin PowerShell (Windows) sürümleri (`idor.ps1`, `xss-payload.ps1`, `cors-bypass.ps1`, `sqli.ps1`); aynı istekler aynı sırada | `.sh` karşılıklarıyla aynı etiketler |
 
 Tüm etiket adları `brifler/hafta11-brif.md`'deki tabloyla BİREBİR aynıdır;
 hiçbir etiket iç içe değildir. Ek Python paketi EKLENMEDİ.
@@ -96,6 +97,15 @@ bash saldiri-lab/idor.sh          # saldırgan başkasının biletini 403 ile G�
 bash saldiri-lab/xss-payload.sh   # payload API'den DEĞİŞTİRİLMEDEN döner
 bash saldiri-lab/cors-bypass.sh   # curl CORS'a takılmaz (200 + tam veri)
 bash saldiri-lab/sqli.sh          # SQLi/sıralama/boyut denemeleri veri sızdırmaz
+```
+
+Windows'ta (PowerShell) aynı betiklerin `.ps1` sürümleri kullanılır:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\saldiri-lab\idor.ps1
+powershell -ExecutionPolicy Bypass -File .\saldiri-lab\xss-payload.ps1
+powershell -ExecutionPolicy Bypass -File .\saldiri-lab\cors-bypass.ps1
+powershell -ExecutionPolicy Bypass -File .\saldiri-lab\sqli.ps1
 ```
 
 `sqli-demo/` betikleri sunucudan BAĞIMSIZDIR, doğrudan çalıştırılır:
