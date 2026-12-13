@@ -23,6 +23,7 @@ Materyaller her hafta eklenir. Her haftanın ilk yayımlandığı hâl `haftaNN`
 | 10 | Kimlik Doğrulama ve Yetkilendirme | [PDF](ders-notu/Hafta10_Kimlik_Dogrulama_ve_Yetkilendirme.pdf) | [Slayt](slides/Hafta10_Kimlik_Dogrulama_ve_Yetkilendirme.pdf) | [Lab](labs/Lab10_Kimlik_Dogrulama_ve_Yetkilendirme.pdf) | [Özet](cheatsheets/Hafta10_Kimlik_Dogrulama_ve_Yetkilendirme.pdf) | [Quiz](quizzes/Hafta10_Ogrenci.pdf) | [Kod](kod_ornekleri/hafta10) |
 | 11 | Web Güvenliği I: Uygulama Katmanı Saldırıları | [PDF](ders-notu/Hafta11_Web_Guvenligi_I.pdf) | [Slayt](slides/Hafta11_Web_Guvenligi_I.pdf) | [Lab](labs/Lab11_Web_Guvenligi_I.pdf) | [Özet](cheatsheets/Hafta11_Web_Guvenligi_I.pdf) | [Quiz](quizzes/Hafta11_Ogrenci.pdf) | [Kod](kod_ornekleri/hafta11) |
 | 12 | Web Güvenliği II: Taşıma ve Üretim Sertleştirme | [PDF](ders-notu/Hafta12_Web_Guvenligi_II.pdf) | [Slayt](slides/Hafta12_Web_Guvenligi_II.pdf) | [Lab](labs/Lab12_Web_Guvenligi_II.pdf) | [Özet](cheatsheets/Hafta12_Web_Guvenligi_II.pdf) | [Quiz](quizzes/Hafta12_Ogrenci.pdf) | [Kod](kod_ornekleri/hafta12) |
+| 13 | Gerçek Zaman: WebSocket ve Asenkron Sunucu | [PDF](ders-notu/Hafta13_Gercek_Zaman.pdf) | [Slayt](slides/Hafta13_Gercek_Zaman.pdf) | [Lab](labs/Lab13_Gercek_Zaman.pdf) | [Özet](cheatsheets/Hafta13_Gercek_Zaman.pdf) | [Quiz](quizzes/Hafta13_Ogrenci.pdf) | [Kod](kod_ornekleri/hafta13) |
 
 ## Klasörler
 
