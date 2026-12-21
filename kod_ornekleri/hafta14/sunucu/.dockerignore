@@ -1,0 +1,13 @@
+# BEGIN dockerignore_desenleri
+.venv/
+__pycache__/
+*.pyc
+tests/
+.env
+*.db
+bildirimler/
+.git
+sqli-demo/
+saldiri-lab/
+*.pem
+# END dockerignore_desenleri

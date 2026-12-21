@@ -1,0 +1,48 @@
+# Compose Specification'da ust duzey bir "version:" alani artik gerekmez
+# (eski "version: 3.8" gibi satirlar guncel docker compose surumlerinde
+# yok sayilir) - bu dosyada bilincli olarak yazilmaz.
+
+# BEGIN sunucu_servisi
+services:
+  sunucu:
+    build: ./sunucu
+    environment:
+      SECRET_KEY: ${SECRET_KEY}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      # Hf.14: dosya hedefli adlandirilmis hacim Docker Engine 29'da
+      # "source is not directory" hatasi verir (yalniz dizin hedefi
+      # imaj icerigini hacme kopyalayabilir); bu yuzden veri: hacmi bir
+      # DIZINE baglanir, gercek dosya yolu bu ortam degiskeniyle verilir.
+      VERITABANI_YOLU: /uygulama/veri/bilet.db
+    volumes:
+      - veri:/uygulama/veri
+      - bildirimler:/uygulama/bildirimler
+    healthcheck:
+      # curl kurulu olmayabilecegi icin ek bir paket eklenmez; Python'un
+      # kendi urllib'iyle kok uc noktaya (GET /) basit bir istek atilir.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    # Hicbir port yayinlanmaz - sunucu yalnizca compose'un dahili aginda
+    # sunucu:8000 adresinde erisilebilir, disaridan nginx atlanamaz.
+# END sunucu_servisi
+
+# BEGIN istemci_servisi
+  istemci:
+    build: ./istemci
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/certs:/etc/nginx/certs:ro
+    depends_on:
+      sunucu:
+        condition: service_healthy
+# END istemci_servisi
+
+# BEGIN hacimler_tanimlari
+volumes:
+  veri:
+  bildirimler:
+# END hacimler_tanimlari

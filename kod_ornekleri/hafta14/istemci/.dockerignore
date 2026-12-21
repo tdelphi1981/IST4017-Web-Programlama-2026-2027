@@ -1,0 +1,6 @@
+# BEGIN dockerignore_desenleri
+node_modules/
+dist/
+.git
+*.local
+# END dockerignore_desenleri
