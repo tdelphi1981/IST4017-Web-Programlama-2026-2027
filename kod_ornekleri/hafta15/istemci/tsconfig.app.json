@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "types": ["vite/client"],
+    "allowArbitraryExtensions": true,
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    // BEGIN tsconfig_paths_yapilandirmasi
+    // Hf.15, Unite 2: "@" -> "src/*" - vite.config.ts'deki resolve.alias
+    // ile AYNI takma adi TypeScript'in kendi dil sunucusuna/tsc'ye de
+    // tanitir; biri EKSIK kalirsa tsc HATA verir ya da otomatik tamamlama
+    // calismaz. GUNCELLEME (uretim sirasinda): TypeScript 7.x "baseUrl"
+    // secenegini KALDIRDI (TS5102) - "paths" artik projeye GORE (relative,
+    // "./" onekiyle) yazilir, ayri bir baseUrl GEREKMEZ.
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    // END tsconfig_paths_yapilandirmasi
+
+    /* Linting */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "include": ["src"]
+}

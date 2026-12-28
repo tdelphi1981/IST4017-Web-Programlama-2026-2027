@@ -25,6 +25,7 @@ Materyaller her hafta eklenir. Her haftanın ilk yayımlandığı hâl `haftaNN`
 | 12 | Web Güvenliği II: Taşıma ve Üretim Sertleştirme | [PDF](ders-notu/Hafta12_Web_Guvenligi_II.pdf) | [Slayt](slides/Hafta12_Web_Guvenligi_II.pdf) | [Lab](labs/Lab12_Web_Guvenligi_II.pdf) | [Özet](cheatsheets/Hafta12_Web_Guvenligi_II.pdf) | [Quiz](quizzes/Hafta12_Ogrenci.pdf) | [Kod](kod_ornekleri/hafta12) |
 | 13 | Gerçek Zaman: WebSocket ve Asenkron Sunucu | [PDF](ders-notu/Hafta13_Gercek_Zaman.pdf) | [Slayt](slides/Hafta13_Gercek_Zaman.pdf) | [Lab](labs/Lab13_Gercek_Zaman.pdf) | [Özet](cheatsheets/Hafta13_Gercek_Zaman.pdf) | [Quiz](quizzes/Hafta13_Ogrenci.pdf) | [Kod](kod_ornekleri/hafta13) |
 | 14 | Dağıtım: Docker, compose, nginx, Ortamlar ve CI | [PDF](ders-notu/Hafta14_Dagitim.pdf) | [Slayt](slides/Hafta14_Dagitim.pdf) | [Lab](labs/Lab14_Dagitim.pdf) | [Özet](cheatsheets/Hafta14_Dagitim.pdf) | [Quiz](quizzes/Hafta14_Ogrenci.pdf) | [Kod](kod_ornekleri/hafta14) |
+| 15 | Bütünleştirme: Katmanlı Mimari ve Sağlamlaştırma | [PDF](ders-notu/Hafta15_Butunlestirme.pdf) | [Slayt](slides/Hafta15_Butunlestirme.pdf) | [Lab](labs/Lab15_Butunlestirme.pdf) | [Özet](cheatsheets/Hafta15_Butunlestirme.pdf) | [Quiz](quizzes/Hafta15_Ogrenci.pdf) | [Kod](kod_ornekleri/hafta15) |
 
 ## Klasörler
 

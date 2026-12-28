@@ -1,0 +1,62 @@
+name: CI
+
+# BEGIN is_akisi_tetikleyicileri
+# Dal adi koprusuz birakilir (herhangi bir dala push/PR'da calisir); "ana"
+# dalına burada yalnızca örnek olarak değinilir.
+on:
+  push:
+  pull_request:
+# END is_akisi_tetikleyicileri
+
+jobs:
+  # BEGIN sunucu_testleri_isi
+  sunucu-testleri:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r sunucu/requirements.txt -r sunucu/requirements-dev.txt
+      - run: python -m pytest -q
+        working-directory: sunucu
+      - name: Tedarik zinciri güvenlik taraması (OWASP A03:2025)
+        run: |
+          pip install pip-audit
+          pip-audit -r sunucu/requirements.txt
+  # END sunucu_testleri_isi
+
+  # BEGIN istemci_derleme_isi
+  istemci-derleme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: istemci/package-lock.json
+      - run: npm ci
+        working-directory: istemci
+      - run: npx tsc -b
+        working-directory: istemci
+      - run: npm run build
+        working-directory: istemci
+      - run: npm audit --audit-level=high
+        working-directory: istemci
+  # END istemci_derleme_isi
+
+  # BEGIN imaj_derleme_isi
+  # Onceki iki is basarili olmadan baslamaz; testleri/derlemesi basarisiz
+  # olan bir kodun imaj olarak derlenmeye çalışılması gereksizdir. Bu iş
+  # yalnızca iki imajın da GERÇEKTEN derlenebildiğini doğrular, HİÇBİR
+  # yere yayınlamaz (deploy adımı bu dersin kapsamı dışındadır).
+  imaj-derleme:
+    needs: [sunucu-testleri, istemci-derleme]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build ./sunucu
+      - run: docker build ./istemci
+  # END imaj_derleme_isi
